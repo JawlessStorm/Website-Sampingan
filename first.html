@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Do You Love Me?</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #ffe6f0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+      position: relative;
+      text-align: center;
+    }
+
+    h2 {
+      color: #e91e63;
+      font-size: 32px;
+      margin-bottom: 40px;
+    }
+
+    #yesBtn, #noBtn {
+      padding: 14px 30px;
+      font-size: 20px;
+      border-radius: 30px;
+      border: none;
+      cursor: pointer;
+      position: relative;
+      transition: left 260ms ease, top 260ms ease;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+    }
+
+    #yesBtn {
+      background: #e91e63;
+      color: #fff;
+      margin: 0 20px;
+      z-index: 5;
+    }
+
+    #noBtn {
+      background: #fff;
+      color: #e91e63;
+      border: 2px solid #e91e63;
+      position: absolute; /* langsung absolute biar bebas */
+      z-index: 4;
+    }
+
+    .result {
+      margin-top: 30px;
+      font-size: 26px;
+      color: #d6336c;
+      font-weight: bold;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    /* animasi hati */
+    .heart {
+      position: absolute;
+      color: #ff4d6d;
+      font-size: 18px;
+      animation: floatUp 3s linear forwards;
+      pointer-events: none;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-250px) scale(1.5); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div>
+    <h2>Do you love me?</h2>
+    <button id="yesBtn">Yes 💖</button>
+    <button id="noBtn">No 💔</button>
+    <div id="result" class="result hidden">Yay! I love you too! ❤</div>
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const result = document.getElementById("result");
+
+    // Posisikan tombol No pertama kali (biar gak numpuk Yes)
+    function placeNoRandom() {
+      const maxX = window.innerWidth - noBtn.offsetWidth;
+      const maxY = window.innerHeight - noBtn.offsetHeight;
+      const newX = Math.floor(Math.random() * maxX);
+      const newY = Math.floor(Math.random() * maxY);
+      noBtn.style.left = `${newX}px`;
+      noBtn.style.top = `${newY}px`;
+    }
+
+    placeNoRandom(); // posisi awal
+
+    // Pindahkan No saat mouseover atau touch
+    function moveNoButton() {
+      const maxX = window.innerWidth - noBtn.offsetWidth;
+      const maxY = window.innerHeight - noBtn.offsetHeight;
+      const newX = Math.floor(Math.random() * maxX);
+      const newY = Math.floor(Math.random() * maxY);
+      noBtn.style.left = `${newX}px`;
+      noBtn.style.top = `${newY}px`;
+    }
+
+    noBtn.addEventListener("mouseover", moveNoButton);
+    noBtn.addEventListener("touchstart", (e) => {
+      e.preventDefault();
+      moveNoButton();
+    }, {passive: false});
+
+    // Jika klik Yes
+    yesBtn.addEventListener("click", () => {
+      result.classList.remove("hidden");
+      result.textContent = "Yay! I knew it ❤🥰";
+      createHearts();
+    });
+
+    // Efek hati beterbangan
+    function createHearts() {
+      for (let i = 0; i < 12; i++) {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.textContent = "❤";
+        heart.style.left = (yesBtn.offsetLeft + yesBtn.offsetWidth/2) + "px";
+        heart.style.top = (yesBtn.offsetTop) + "px";
+        heart.style.fontSize = (Math.random() * 12 + 16) + "px";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 3000);
+      }
+    }
+
+    // Reposisi tombol No saat window resize
+    window.addEventListener("resize", placeNoRandom);
+  </script>
+</body>
+</html>
